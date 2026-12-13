@@ -238,7 +238,7 @@ main{padding:14px 14px 100px}
 .aibox{border:2px solid #7a5cff;border-radius:18px;padding:14px;margin-top:4px;white-space:pre-wrap}
 .aidots::after{content:"";animation:aid 1.2s steps(4) infinite}@keyframes aid{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 @media (prefers-reduced-motion:reduce){.aiban .bot{animation:none}}
-.rbcard{position:relative;border-radius:22px;overflow:hidden;margin-bottom:12px;background:radial-gradient(120% 90% at 50% 10%,#2b4fb0 0%,#14275e 55%,#0a1638 100%);height:400px;touch-action:none;user-select:none;-webkit-user-select:none}
+.rbcard{position:relative;border-radius:22px;overflow:hidden;margin-bottom:12px;background:radial-gradient(120% 90% at 50% 10%,#2b4fb0 0%,#14275e 55%,#0a1638 100%);height:430px;touch-action:none;user-select:none;-webkit-user-select:none}
 .rbcard canvas{display:block;width:100%;height:100%;cursor:grab}.rbcard canvas:active{cursor:grabbing}
 .rbsay{position:absolute;left:14px;right:14px;top:12px;background:#fff;color:#0a1430;border-radius:16px;padding:9px 13px;font-weight:600;font-size:14px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s;pointer-events:none;max-height:120px;overflow:hidden}
 .rbsay.on{opacity:1;transform:none}.rbsay b{color:#5b3df5}
@@ -540,11 +540,11 @@ label{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-botto
 {
 const D={
 th_l:['Включить светлую тему','Жарык теманы күйгүзүү'],th_d:['Включить тёмную тему','Караңгы теманы күйгүзүү'],rm:['Удалить','Өчүрүү'],
-lang_aria:['Язык','Тил'],map_aria:['Карта районов','Райондордун картасы'],rb_aria:['3D-робот-советник Нур. Тяни, чтобы повернуть','Нур 3D-робот-кеңешчи. Буруу үчүн сүйрө'],
+lang_aria:['Язык','Тил'],map_aria:['Карта районов','Райондордун картасы'],rb_aria:['3D-электрик Нур, энергосоветник. Тяни, чтобы повернуть','3D-электрик Нур, энергокеңешчи. Буруу үчүн сүйрө'],
 v_play:['Включить видео','Видеону күйгүзүү'],v_pause:['Пауза','Тыныгуу'],v_son:['Включить звук','Үндү күйгүзүү'],v_soff:['Выключить звук','Үндү өчүрүү'],
-rb_load:['Загружаю робота…','Робот жүктөлүүдө…'],rb_name:['Робот Нур · крути меня пальцем','Нур робот · мени манжаң менен айлант'],
+rb_load:['Зову электрика…','Электрикти чакырып жатам…'],rb_name:['Электрик Нур · крути меня пальцем','Электрик Нур · мени манжаң менен айлант'],
 rb_wave:['👋 Привет','👋 Салам'],rb_jump:['🦘 Прыжок','🦘 Секир'],rb_dance:['💃 Танец','💃 Бий'],rb_tip:['💡 Совет','💡 Кеңеш'],
-rb_hi:['Привет! Я <b>Нур</b>, твой энергосоветник. Ответь на вопросы ниже, и я найду, где твой дом теряет деньги.','Салам! Мен <b>Нур</b>, сенин энергокеңешчиң. Төмөнкү суроолорго жооп бер, үйүңөр акчаны кайда жоготуп жатканын табам.'],
+rb_hi:['Привет! Я <b>Нур</b>, электрик и твой энергосоветник. Ответь на вопросы ниже, и я найду, где твой дом теряет деньги.','Салам! Мен <b>Нур</b>, электрик жана сенин энергокеңешчиң. Төмөнкү суроолорго жооп бер, үйүңөр акчаны кайда жоготуп жатканын табам.'],
 rb_res:['Нашёл! Можно экономить около <b>{s} сом</b> в месяц, это <b>{y} сом</b> в год. Начни с совета: «{t}».','Таптым! Айына болжол менен <b>{s} сом</b> үнөмдөсө болот, бул жылына <b>{y} сом</b>. Бул кеңештен башта: «{t}».'],
 rb_drag:['Ух ты, кружусь! 🌀','Ой, айланып жатам! 🌀'],rb_dance_s:['Экономить энергию — весело! 🎶','Энергияны үнөмдөө — кызык! 🎶'],
 rb_tips:['Выключай свет, когда выходишь из комнаты.|Зарядка в розетке без телефона тоже тратит энергию.|Закрывай кастрюлю крышкой — еда готовится быстрее.|Кипяти в чайнике столько воды, сколько нужно.|Не ставь горячую еду в холодильник — пусть остынет.|Днём открывай шторы и пользуйся солнечным светом.','Бөлмөдөн чыкканда жарыкты өчүр.|Телефонсуз розеткадагы заряддагыч да энергия коротот.|Казанды капкак менен жап — тамак тез бышат.|Чайнекте керектүү гана сууну кайнат.|Ысык тамакты муздаткычка койбо — муздасын.|Күндүз парданы ачып, күн жарыгын колдон.'],
@@ -889,40 +889,63 @@ function applyLang(){
 $('lru').onclick=()=>{L='ru';store('en_lang','ru');applyLang()};
 $('lky').onclick=()=>{L='ky';store('en_lang','ky');applyLang();flag('ky')};
 /* 3D robot "Nur" */
-const Robot=(()=>{let ready=false,active=false,raf=0,T,R,S,C,bot={},clock,yaw=-0.35,pitch=0,vy=0,drag=null,offX=0,act=null,actT=0,talkT=0,blinkT=2,look={x:0,y:0},sayTimer=0,tipI=0;
+const Robot=(()=>{let ready=false,active=false,raf=0,walkA=0,T,R,S,C,bot={},clock,yaw=-0.35,pitch=0,vy=0,drag=null,offX=0,act=null,actT=0,talkT=0,blinkT=2,look={x:0,y:0},sayTimer=0,tipI=0;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let loading=false;function load(cb){loadThree().then(cb,()=>{loading=false;const l=$('rbload');if(l)l.textContent=t('g_err')})}
 function say(html,ms){const el=$('rbsay');el.innerHTML=html;el.classList.add('on');talkT=Math.min(4,1+html.length/40);clearTimeout(sayTimer);sayTimer=setTimeout(()=>el.classList.remove('on'),ms||7000)}
 function build(){T=THREE;const cv=$('rbcv');R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
-S=new T.Scene();C=new T.PerspectiveCamera(35,1,.1,50);C.position.set(0,1.9,7.6);C.lookAt(0,1.75,0);
+S=new T.Scene();C=new T.PerspectiveCamera(35,1,.1,50);C.position.set(0,1.95,9.4);C.lookAt(0,1.78,0);
 S.add(new T.HemisphereLight(0xdfe9ff,0x203060,.95));const dl=new T.DirectionalLight(0xffffff,.9);dl.position.set(3,5,4);S.add(dl);const rl=new T.PointLight(0x7ab8ff,.6,10);rl.position.set(-3,2,-2);S.add(rl);
 const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.35,metalness:.15},o)),G=(c)=>new T.MeshBasicMaterial({color:c});
-const white=M(0xf3f6ff),blue=M(0x3f7cff,{roughness:.4}),dark=M(0x0d1636,{roughness:.2,metalness:.3}),yel=M(0xffc928,{emissive:0xffa000,emissiveIntensity:.5});
-const root=new T.Group();S.add(root);bot.root=root;const body=new T.Group();root.add(body);bot.body=body;
-// shadow
-const sh=new T.Mesh(new T.CircleGeometry(.9,32),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.28}));sh.rotation.x=-Math.PI/2;sh.position.y=-.02;S.add(sh);bot.sh=sh;
-// torso
-const torso=new T.Mesh(new T.SphereGeometry(.72,40,32),white);torso.scale.set(1,1.08,.92);torso.position.y=.95;body.add(torso);
-const belt=new T.Mesh(new T.TorusGeometry(.66,.06,12,48),blue);belt.rotation.x=Math.PI/2;belt.position.y=.62;body.add(belt);
-const chest=new T.Mesh(new T.CircleGeometry(.26,32),dark);chest.position.set(0,1.02,.665);body.add(chest);
-const bolt=new T.Shape();[[.03,.17],[-.1,-.01],[-.01,-.01],[-.05,-.17],[.1,.03],[.01,.03],[.03,.17]].forEach((p,i)=>i?bolt.lineTo(p[0],p[1]):bolt.moveTo(p[0],p[1]));
-const bm=new T.Mesh(new T.ShapeGeometry(bolt),G(0xffc928));bm.position.set(0,1.02,.672);body.add(bm);bot.bolt=bm;
-// jet
-const jet=new T.Mesh(new T.CylinderGeometry(.28,.18,.22,24),blue);jet.position.y=.2;body.add(jet);
-const flame=new T.Mesh(new T.ConeGeometry(.16,.45,20),new T.MeshBasicMaterial({color:0x7fd4ff,transparent:true,opacity:.8}));flame.rotation.x=Math.PI;flame.position.y=-.1;body.add(flame);bot.flame=flame;
-// head
-const head=new T.Group();head.position.y=1.95;body.add(head);bot.head=head;
-const skull=new T.Mesh(new T.SphereGeometry(.62,40,32),white);skull.scale.set(1.18,.92,1);head.add(skull);
-const face=new T.Mesh(new T.SphereGeometry(.6,40,32,-Math.PI*0.36,Math.PI*0.72,Math.PI*0.25,Math.PI*0.5),dark);face.scale.set(1.12,.86,1.02);face.rotation.y=-Math.PI/2;face.position.z=.03;head.add(face);
-const eyeM=G(0x5ff0ff);const eyes=[];[-.22,.22].forEach(x=>{const e=new T.Mesh(new T.SphereGeometry(.085,20,16),eyeM);e.scale.set(1,1.35,.5);e.position.set(x,.05,.6);head.add(e);eyes.push(e)});bot.eyes=eyes;
-const mouth=new T.Mesh(new T.TorusGeometry(.11,.025,8,24,Math.PI),eyeM);mouth.rotation.z=Math.PI;mouth.position.set(0,-.14,.6);head.add(mouth);bot.mouth=mouth;
-[-1,1].forEach(sx=>{const ear=new T.Mesh(new T.CylinderGeometry(.14,.14,.12,24),blue);ear.rotation.z=Math.PI/2;ear.position.set(sx*.72,0,0);head.add(ear)});
-const ant=new T.Mesh(new T.CylinderGeometry(.025,.025,.32,8),dark);ant.position.y=.68;head.add(ant);
-const ball=new T.Mesh(new T.SphereGeometry(.09,20,16),yel);ball.position.y=.88;head.add(ball);bot.ball=ball;
-// arms
-bot.arms=[-1,1].map(sx=>{const sh=new T.Group();sh.position.set(sx*.74,1.2,0);body.add(sh);const j=new T.Mesh(new T.SphereGeometry(.15,20,16),blue);sh.add(j);
-const arm=new T.Group();sh.add(arm);const up=new T.Mesh(new T.CylinderGeometry(.09,.08,.5,16),white);up.position.y=-.3;arm.add(up);
-const hand=new T.Mesh(new T.SphereGeometry(.13,20,16),blue);hand.position.y=-.6;arm.add(hand);sh.rotation.z=sx*.25;return {sh,sx}});
+const white=M(0xf4f6fb),navy=M(0x24408f,{roughness:.6}),blue=M(0x3f7cff,{roughness:.5}),yel=M(0xffc928,{roughness:.35}),dark=M(0x1a2238,{roughness:.4}),brown=M(0x8a5a2b,{roughness:.7}),tan=M(0xc89a5c,{roughness:.7}),metal=M(0xc9ced8,{metalness:.8,roughness:.25}),black=M(0x15171c,{roughness:.5});
+const root=new T.Group();S.add(root);bot.root=root;const body=new T.Group();body.scale.setScalar(.8);root.add(body);bot.body=body;
+const sh=new T.Mesh(new T.CircleGeometry(.85,32),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.25}));sh.rotation.x=-Math.PI/2;sh.position.y=.005;S.add(sh);bot.sh=sh;
+const add=(g,m,x,y,z,p=body)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
+// legs
+bot.legs=[-1,1].map(sx=>{const g=new T.Group();g.position.set(sx*.25,1.02,0);body.add(g);add(new T.CylinderGeometry(.18,.17,.78,20),navy,0,-.38,0,g);
+ const shoe=add(new T.SphereGeometry(.21,24,16),blue,0,-.84,.1,g);shoe.scale.set(1.05,.6,1.55);const sole=add(new T.CylinderGeometry(.21,.21,.05,24),white,0,-.93,.1,g);sole.scale.set(1.05,1,1.55);return g});
+// torso: shirt + overalls
+const shirt=add(new T.SphereGeometry(.56,32,24),white,0,1.5,0);shirt.scale.set(1,1.02,.84);
+const pants=add(new T.SphereGeometry(.57,32,24,0,Math.PI*2,Math.PI*.45,Math.PI*.55),navy,0,1.42,0);pants.scale.set(1.02,1.05,.88);
+const bib=add(new T.BoxGeometry(.58,.42,.1),navy,0,1.55,.41);bib.rotation.x=-.12;
+[-1,1].forEach(sx=>{const st=add(new T.BoxGeometry(.1,.5,.06),navy,sx*.22,1.82,.3);st.rotation.x=-.55;add(new T.SphereGeometry(.045,12,10),yel,sx*.22,1.72,.46)});
+const badge=new T.Group();badge.position.set(0,1.55,.47);body.add(badge);bot.bolt=badge;
+add(new T.CircleGeometry(.14,32),yel,0,0,0,badge);
+const bs=new T.Shape();[[.025,.11],[-.06,-.005],[-.005,-.005],[-.03,-.11],[.06,.02],[.005,.02],[.025,.11]].forEach((p,i)=>i?bs.lineTo(p[0],p[1]):bs.moveTo(p[0],p[1]));
+add(new T.ShapeGeometry(bs),new T.MeshBasicMaterial({color:0x24408f}),0,0,.005,badge);
+// tool belt
+const belt=add(new T.TorusGeometry(.6,.065,10,48),brown,0,1.13,0);belt.rotation.x=Math.PI/2;belt.scale.set(1,.9,1);
+add(new T.BoxGeometry(.14,.1,.03),yel,0,1.13,.55);
+[[-1,0xe24a3b],[1,0xffc928]].forEach(([sx,c])=>{const pc=add(new T.BoxGeometry(.24,.26,.16),tan,sx*.46,1.02,.32);pc.rotation.y=sx*.55;
+ const h=add(new T.CylinderGeometry(.035,.035,.22,10),M(c),sx*.42,1.2,.33);h.rotation.z=sx*.25;add(new T.CylinderGeometry(.02,.02,.14,8),metal,sx*.5,1.36,.31).rotation.z=sx*.25});
+// screw base (neck)
+add(new T.CylinderGeometry(.27,.24,.32,28),metal,0,2.12,0);[2.02,2.12,2.22].forEach(y=>add(new T.TorusGeometry(.265,.025,8,32),metal,0,y,0).rotation.x=Math.PI/2);
+// head = bulb
+const head=new T.Group();head.position.y=2.28;body.add(head);bot.head=head;
+const prof=[[0,0],[.27,0],[.3,.12],[.42,.3],[.62,.55],[.72,.82],[.73,1.0],[.68,1.2],[.55,1.38],[.33,1.5],[0,1.54]].map(p=>new T.Vector2(p[0],p[1]));
+const glassM=M(0xfffbf0,{roughness:.18,metalness:0,emissive:0xffe9a0,emissiveIntensity:.05});const glass=add(new T.LatheGeometry(prof,48),glassM,0,0,0,head);bot.glass=glass;
+const eyes=[];[-.25,.25].forEach(x=>{const e=new T.Group();e.position.set(x,.98,.62);head.add(e);const sc=add(new T.SphereGeometry(.17,24,18),M(0xffffff,{roughness:.2}),0,0,0,e);sc.scale.set(1,1.12,.55);
+ add(new T.SphereGeometry(.1,20,16),M(0x2f8fdc,{roughness:.3}),0,-.01,.07,e).scale.set(1,1,.45);add(new T.SphereGeometry(.055,16,12),black,0,-.01,.11,e).scale.set(1,1,.4);add(new T.SphereGeometry(.025,10,8),new T.MeshBasicMaterial({color:0xffffff}),.03,.03,.13,e);eyes.push(e)});bot.eyes=eyes;
+[-1,1].forEach(sx=>{const br=add(new T.TorusGeometry(.13,.025,8,20,Math.PI*.7),dark,sx*.25,1.2,.62,head);br.rotation.z=Math.PI*.15+(sx>0?0:Math.PI*.0);br.rotation.y=sx*.25});
+const mouth=add(new T.CircleGeometry(.17,32,Math.PI,Math.PI),M(0x7a1f2b,{roughness:.6}),0,.68,.705,head);mouth.rotation.x=-.25;bot.mouth=mouth;
+add(new T.CircleGeometry(.09,24,Math.PI*1.15,Math.PI*.7),M(0xff8a8a,{roughness:.6}),0,.6,.712,head).rotation.x=-.25;
+[-1,1].forEach(sx=>{const ck=add(new T.CircleGeometry(.07,20),new T.MeshBasicMaterial({color:0xffb3b3,transparent:true,opacity:.6}),sx*.45,.76,.56,head);ck.rotation.y=sx*.6});
+// hard hat
+const hat=new T.Group();hat.position.set(0,1.34,.02);hat.rotation.x=-.08;head.add(hat);
+add(new T.SphereGeometry(.66,36,20,0,Math.PI*2,0,Math.PI/2),yel,0,0,0,hat).scale.set(1.08,.78,1.1);
+const brim=add(new T.CylinderGeometry(.84,.84,.05,40),yel,0,.0,.1,hat);brim.scale.set(1,1,1.08);
+add(new T.BoxGeometry(.12,.06,1.1),yel,0,.5,0,hat).rotation.x=0;
+add(new T.CylinderGeometry(.13,.13,.08,20),dark,0,.28,.62,hat).rotation.x=Math.PI/2-.35;
+const lampM=M(0xfff6c0,{emissive:0xffd54a,emissiveIntensity:.6});const ball=add(new T.SphereGeometry(.09,20,16),lampM,0,.29,.67,hat);ball.scale.z=.5;bot.ball=ball;
+// arms: [0] thumbs-up (viewer left), [1] holds plug
+const mkArm=sx=>{const g=new T.Group();g.position.set(sx*.6,1.82,0);body.add(g);add(new T.SphereGeometry(.16,20,16),white,0,0,0,g);
+ add(new T.CylinderGeometry(.13,.12,.55,18),white,0,-.32,0,g);const hand=new T.Group();hand.position.y=-.66;g.add(hand);
+ add(new T.SphereGeometry(.17,22,18),M(0xffffff,{roughness:.3}),0,0,0,hand).scale.set(1,1.05,.9);return {sh:g,hand,sx}};
+const A0=mkArm(-1),A1=mkArm(1);bot.arms=[A0,A1];
+const thumbG=new T.Group();A0.hand.add(thumbG);const th=add(new T.CylinderGeometry(.055,.06,.2,12),M(0xffffff,{roughness:.3}),0,.17,.06,thumbG);add(new T.SphereGeometry(.058,12,10),M(0xffffff,{roughness:.3}),0,.27,.06,thumbG);bot.thumb=thumbG;
+const plug=new T.Group();plug.position.set(.02,.12,.1);A1.hand.add(plug);add(new T.BoxGeometry(.2,.26,.16),black,0,.05,0,plug);
+[-1,1].forEach(sx=>add(new T.CylinderGeometry(.022,.022,.2,10),metal,sx*.05,.28,0,plug));
+const cab=new T.CatmullRomCurve3([new T.Vector3(0,-.1,0),new T.Vector3(.05,-.45,.05),new T.Vector3(-.1,-.75,.1),new T.Vector3(-.35,-.8,0)]);add(new T.TubeGeometry(cab,24,.035,8),black,0,0,0,plug);
 clock=new T.Clock();ready=true;{const lb=$('rbload');if(lb)lb.remove()}resize();
 const p=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*2-1,y:(e.clientY-r.top)/r.height*2-1}};
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const q=p(e);drag={x:q.x,y:q.y,sx:q.x,t:performance.now(),moved:0};vy=0});
@@ -936,19 +959,23 @@ function doAct(a){act=a;actT=0}
 function tip(){const L2=t('rb_tips').split('|');say('💡 '+L2[tipI++%L2.length],6000)}
 function loop(){if(!active)return;raf=requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta()),tm=clock.elapsedTime;
 if(!drag){yaw+=vy*dt*6;vy*=Math.pow(.04,dt);yaw+=(-.35-yaw)*(Math.abs(vy)<.02?dt*.8:0);pitch*=Math.pow(.1,dt);offX*=Math.pow(.15,dt)}
-const b=bot,bob=rm?0:Math.sin(tm*2)*.08;let jy=0,spin=0,wave=0,danceA=0;
-if(act){actT+=dt;const k=actT;if(act==='jump'){jy=Math.max(0,Math.sin(Math.min(1,k/0.9)*Math.PI))*1.1;if(k>.9)act=null}
+const b=bot,bob=rm?0:Math.sin(tm*2)*.03;let jy=0,spin=0,wave=0,danceA=0,jumpA=0;
+if(act){actT+=dt;const k=actT;if(act==='jump'){jumpA=Math.sin(Math.min(1,k/0.9)*Math.PI);jy=Math.max(0,jumpA)*1.0;if(k>.9)act=null}
 else if(act==='wave'){wave=Math.min(1,k*4)*(k<1.8?1:Math.max(0,1-(k-1.8)*4));if(k>2.1)act=null}
 else if(act==='dance'){danceA=Math.min(1,k*3)*(k<3?1:Math.max(0,1-(k-3)*3));spin=k<3?k*Math.PI*2/1.5:0;if(k>3.4){act=null}}}
-b.root.position.set(offX,bob+jy+.05,0);b.root.rotation.set(pitch,yaw+spin,-offX*.12+Math.sin(tm*6)*.08*danceA);
-b.sh.position.x=offX;const sc=1-Math.min(.5,(bob+jy)*.4);b.sh.scale.set(sc,sc,sc);b.sh.material.opacity=.28*sc;
-b.head.rotation.y=look.x*.45;b.head.rotation.x=look.y*.25+Math.sin(tm*1.3)*.04;b.head.rotation.z=Math.sin(tm*6)*.15*danceA;
-b.arms[0].sh.rotation.z=-.25-Math.sin(tm*6)*.6*danceA-Math.sin(tm*2)*.05;b.arms[0].sh.rotation.x=Math.cos(tm*6)*.4*danceA;
-b.arms[1].sh.rotation.z=.25+wave*2.4+Math.sin(tm*14)*.35*wave+Math.sin(tm*6+1)*.6*danceA+Math.sin(tm*2)*.05;b.arms[1].sh.rotation.x=-Math.cos(tm*6)*.4*danceA;
-blinkT-=dt;const bl=blinkT<0?Math.max(.1,Math.abs(blinkT*12+1)):1;if(blinkT<-.17)blinkT=2+Math.random()*3;b.eyes.forEach(e=>e.scale.y=1.35*bl);
-if(talkT>0){talkT-=dt;b.mouth.scale.set(1,.6+Math.abs(Math.sin(tm*18))*1.2,1)}else b.mouth.scale.set(1,1,1);
-b.ball.material.emissiveIntensity=.4+Math.sin(tm*4)*.35;b.bolt.scale.setScalar(1+Math.sin(tm*3)*.06);
-b.flame.scale.set(1,.8+Math.random()*.4+jy*.8,1);b.flame.material.opacity=.55+Math.random()*.3;
+walkA+=((drag?Math.min(1,Math.abs(vy)*3):0)-walkA)*Math.min(1,dt*8);
+b.root.position.set(offX,bob+jy,0);b.root.rotation.set(pitch*.6,yaw+spin,-offX*.08+Math.sin(tm*6)*.08*danceA);
+b.sh.position.x=offX;const sc=1-Math.min(.5,jy*.35);b.sh.scale.set(sc,sc,sc);b.sh.material.opacity=.25*sc;
+const lg=Math.sin(tm*11)*.55*walkA+Math.sin(tm*6)*.45*danceA;b.legs[0].rotation.x=lg-jumpA*.5;b.legs[1].rotation.x=-lg-jumpA*.5;
+b.head.rotation.y=look.x*.4;b.head.rotation.x=look.y*.2+Math.sin(tm*1.3)*.03;b.head.rotation.z=Math.sin(tm*6)*.12*danceA+Math.sin(tm*1.1)*.03;
+const A0=b.arms[0],A1=b.arms[1];
+A0.sh.rotation.x=-1.15*(1-wave)*(1-danceA)+Math.cos(tm*6)*.4*danceA;A0.sh.rotation.z=-.18-wave*2.5-Math.sin(tm*14)*.3*wave-Math.sin(tm*6)*.5*danceA-jumpA*.6;
+A0.hand.rotation.x=1.15*(1-wave)*(1-danceA);b.thumb.visible=wave<.5;
+A1.sh.rotation.x=-.45+Math.sin(tm*1.7)*.05-Math.cos(tm*6)*.4*danceA;A1.sh.rotation.z=.28+Math.sin(tm*6+1)*.5*danceA+jumpA*.6;
+blinkT-=dt;const bl=blinkT<0?Math.max(.1,Math.abs(blinkT*12+1)):1;if(blinkT<-.17)blinkT=2+Math.random()*3;b.eyes.forEach(e=>e.scale.y=bl);
+if(talkT>0){talkT-=dt;b.mouth.scale.set(1,.5+Math.abs(Math.sin(tm*16))*.9,1)}else b.mouth.scale.set(1,1,1);
+b.glass.material.emissiveIntensity=.05+(talkT>0?.12+Math.abs(Math.sin(tm*8))*.1:0)+jumpA*.35+danceA*.25;
+b.ball.material.emissiveIntensity=.5+Math.sin(tm*4)*.3;b.bolt.scale.setScalar(1+Math.sin(tm*3)*.05);
 R.render(S,C)}
 return {enter(){active=true;if(!ready){if(!loading){loading=true;load(build)}}else{resize();clock.getDelta();loop();say(t('rb_hi'),7000)}},leave(){active=false;cancelAnimationFrame(raf)},say,act:doAct,tip}})();
 $('rbw').onclick=()=>{Robot.act('wave');Robot.say(t('rb_hi'),6000)};$('rbj').onclick=()=>Robot.act('jump');$('rbd').onclick=()=>{Robot.act('dance');Robot.say(t('rb_dance_s'),3500)};$('rbt').onclick=()=>{Robot.act('wave');Robot.tip()};
