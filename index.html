@@ -35,6 +35,24 @@ button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 1
 :root[data-theme=light] .rep .no{background:#c42b2b;color:#fff}
 :root[data-theme=light] small[data-t^="pf_"],:root[data-theme=light] .rcnt small{color:#3f4a66}
 :root[data-theme=light] h3[data-t=minus]{color:#b32020}
+.lsn-ban{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--sun);border-radius:18px;padding:12px 14px;margin-bottom:12px;min-height:0}
+.lsn-ban .ic{font-size:28px}.lsn-ban b{display:block;font-size:16px}.lsn-ban small{display:block;color:var(--mut);font-weight:500;font-size:13px}.lsn-ban i{margin-left:auto;font-style:normal;font-size:20px}
+.lsn-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lsn-clock{font:800 44px/1 Montserrat,Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.lsn-clock.over{color:#ff7a59}
+.lsn-ctl{display:flex;gap:8px;margin-left:auto}
+.lsn-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0 4px}.lsn-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--sun));transition:width .5s}
+.lstep{border:2px solid transparent;transition:border-color .3s}
+.lstep.on{border-color:var(--sun)}.lstep.done{border-color:var(--leaf)}
+.lstep .hd{display:flex;align-items:center;gap:10px}.lstep .num{width:34px;height:34px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:800;flex:none}
+.lstep.on .num{background:var(--sun);color:#0a1430}.lstep.done .num{background:var(--leaf);color:#062a12}
+.lstep h3{margin:0;font-size:17px}.lstep .mn{margin-left:auto;font-weight:800;color:var(--mut);white-space:nowrap}
+.lstep p{margin:8px 0 0}.lstep .say{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.lstep .say b{color:var(--sun-t,var(--sun))}
+.lstep .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lsn-ans{margin-top:8px;font-weight:700;color:var(--leaf)}:root[data-theme=light] .lsn-ans{color:#0e7a3f}
+.lsn-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;background:var(--sun);color:#0a1430;border-radius:999px;padding:10px 16px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.3);min-height:44px;white-space:nowrap}
+:root[data-theme=light] .lstep .say b{color:#8a5a00}
 </style>
 </head>
 <body>
@@ -123,7 +141,8 @@ main{padding:14px 14px 100px}
 </style>
 <section class="scr on" id="scr-home">
 <div class="stories" id="stories"></div>
-<button class="aiban" data-go="ai"><span class="bot">🤖</span><span><b data-t="ai_ban"></b><small data-t="ai_ban2"></small></span><i>›</i></button>
+<button class="lsn-ban" data-go="lesson"><span class="ic">👩‍🏫</span><span><b data-t="ls_ban"></b><small data-t="ls_ban2"></small></span><i>›</i></button>
+<button class="aiban" data-go="ai"><span class="bot">💡</span><span><b data-t="ai_ban"></b><small data-t="ai_ban2"></small></span><i>›</i></button>
 <div class="vcard" id="vcard"><div class="vbox">
 <video id="wtv" src="wind-tree.mp4" poster="wind-tree.jpg" muted loop playsinline preload="metadata" data-ta="v_t" aria-label="Ветряное дерево"></video>
 <div class="vtop"><span class="vbadge" data-t="v_badge"></span><span style="display:flex;gap:8px"><button class="vsnd" id="vpp" aria-label="Пауза">⏸</button><button class="vsnd" id="vsnd" aria-label="Звук" aria-pressed="false">🔇</button></span></div>
@@ -385,7 +404,7 @@ label{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-botto
 @media(max-width:420px){.pm{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="scr" id="scr-more">
-<div class="menu card"><button data-go="ai"><span>🤖</span><b data-t="ai_menu"></b><i>›</i></button><button data-go="profile"><span>👤</span><b data-t="m_prof"></b><i>›</i></button><button data-go="map"><span>🗺</span><b data-t="m_map"></b><i>›</i></button><button data-go="res"><span>🌬</span><b data-t="m_res"></b><i>›</i></button><button data-go="about"><span>📄</span><b data-t="m_about"></b><i>›</i></button></div>
+<div class="menu card"><button data-go="lesson"><span>👩‍🏫</span><b data-t="ls_menu"></b><i>›</i></button><button data-go="ai"><span>💡</span><b data-t="ai_menu"></b><i>›</i></button><button data-go="profile"><span>👤</span><b data-t="m_prof"></b><i>›</i></button><button data-go="map"><span>🗺</span><b data-t="m_map"></b><i>›</i></button><button data-go="res"><span>🌬</span><b data-t="m_res"></b><i>›</i></button><button data-go="about"><span>📄</span><b data-t="m_about"></b><i>›</i></button></div>
 <div class="card"><h2 data-t="tr_h"></h2><p class="mut" data-t="tr_p"></p>
 <ol class="steps"><li data-t="tr1"></li><li data-t="tr2"></li><li data-t="tr3"></li></ol>
 <div class="pm"><div class="pl"><h3 data-t="plus"></h3><ul><li data-t="pl1"></li><li data-t="pl2"></li><li data-t="pl3"></li></ul></div><div class="mi"><h3 data-t="minus"></h3><ul><li data-t="mi1"></li><li data-t="mi2"></li><li data-t="mi3"></li></ul></div></div>
@@ -444,6 +463,16 @@ label{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-botto
 <div class="card"><h3 data-t="sched_h"></h3><ul class="sched" id="sched"></ul><p class="note" data-t="peak_tip"></p></div>
 </section>
 
+<section class="scr" id="scr-lesson">
+<button class="back" data-go="home">‹ <span data-t="back"></span></button>
+<div class="card"><h2 data-t="ls_h"></h2><p class="mut" data-t="ls_p"></p>
+<div class="lsn-top"><div class="lsn-clock" id="lclk" aria-live="off">15:00</div><div class="lsn-ctl"><button id="lgo" data-t="ls_start"></button><button class="gh" id="lrs" data-t="ls_reset"></button></div></div>
+<div class="lsn-bar"><i id="lbar"></i></div><p class="note" id="lnow"></p></div>
+<div id="lsteps"></div>
+<button id="ldone" class="gh" style="width:100%;margin-top:4px" data-t="ls_done"></button>
+<p class="note" data-t="ls_note"></p>
+</section>
+<button class="lsn-pill" id="lpill" hidden></button>
 <section class="scr" id="scr-ai">
 <button class="back" data-go="home">‹ <span data-t="back"></span></button>
 <div class="rbcard" id="rbcard"><canvas id="rbcv" data-ta="rb_aria" aria-label="3D-робот-советник"></canvas><div class="rbload" id="rbload" data-t="rb_load"></div><div class="rbsay" id="rbsay"></div><div class="rbname" data-t="rb_name"></div>
@@ -540,6 +569,22 @@ label{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-botto
 <script>
 {
 const D={
+ls_ban:['Урок для учителя · 15 минут','Мугалим үчүн сабак · 15 мүнөт'],ls_ban2:['Готовый сценарий: видео, расчёт, безопасность','Даяр сценарий: видео, эсеп, коопсуздук'],ls_menu:['Урок для учителя','Мугалим үчүн сабак'],
+ls_h:['Урок «Энергия+» · 15 минут','«Энергия+» сабагы · 15 мүнөт'],ls_p:['Выведите сайт на проектор и ведите урок по шагам. Таймер подскажет, сколько времени осталось.','Сайтты проекторго чыгарып, сабакты кадам менен жүргүзүңүз. Таймер канча убакыт калганын көрсөтөт.'],
+ls_start:['▶ Начать урок','▶ Сабакты баштоо'],ls_pause:['⏸ Пауза','⏸ Тыныгуу'],ls_cont:['▶ Продолжить','▶ Улантуу'],ls_reset:['↺ Сначала','↺ Башынан'],ls_min:['мин','мүн'],ls_say:['Скажите классу:','Класска айтыңыз:'],
+ls_show:['Показать ответ','Жоопту көрсөтүү'],ls_hide:['Скрыть ответ','Жоопту жашыруу'],ls_next:['Следующий шаг →','Кийинки кадам →'],
+ls_idle:['Нажмите «Начать урок», когда класс готов.','Класс даяр болгондо «Сабакты баштоо» баскычын басыңыз.'],ls_nowst:['Шаг {n}: {s} · {t} из {m} мин','{n}-кадам: {s} · {t} / {m} мүн'],
+ls_pill:['📚 Урок · шаг {n} · {t} — вернуться','📚 Сабак · {n}-кадам · {t} — кайтуу'],ls_done:['✅ Урок проведён','✅ Сабак өттү'],ls_thx:['Спасибо! Проведено уроков: {n}','Рахмат! Өткөрүлгөн сабактар: {n}'],
+ls_note:['Ученикам нужен только один экран — экран учителя. Можно также раздать ссылку на сайт, чтобы класс решал на телефонах.','Окуучуларга бир гана экран — мугалимдин экраны керек. Ошондой эле класс телефондон чечиши үчүн сайттын шилтемесин таратсаңыз болот.'],
+l1t:['Видео и вопрос','Видео жана суроо'],l1g:['Покажите видео «Ветряное дерево» на главной.','Башкы беттеги «Шамал дарагы» видеосун көрсөтүңүз.'],
+l1s:['«Откуда дерево берёт энергию и куда она уходит?» Пусть 2–3 ученика ответят: ветер → генератор → батарея.','«Дарак энергияны кайдан алат жана ал кайда кетет?» 2–3 окуучу жооп берсин: шамал → генератор → батарея.'],l1b:['🎬 Открыть видео','🎬 Видеону ачуу'],
+l2t:['Считаем расход','Чыгымды эсептейбиз'],l2g:['Откройте калькулятор. Решите задачу вместе с классом, потом проверьте ответ калькулятором.','Калькуляторду ачыңыз. Маселени класс менен чогуу чечип, анан жоопту калькулятор менен текшериңиз.'],
+l2s:['«Обогреватель 2 кВт работает 8 часов в день. Сколько это кВт·ч за месяц и сколько сом при тарифе 1,50?»','«2 кВт жылыткыч күнүнө 8 саат иштейт. Бул айына канча кВт·саат жана 1,50 тарифте канча сом?»'],
+l2a:['Ответ: 2 × 8 × 30 = 480 кВт·ч · 480 × 1,50 = 720 сом в месяц (тариф — пример).','Жооп: 2 × 8 × 30 = 480 кВт·саат · 480 × 1,50 = 720 сом айына (тариф — мисал).'],l2b:['🧮 Открыть калькулятор','🧮 Калькуляторду ачуу'],
+l3t:['Безопасность рядом с током','Ток жанындагы коопсуздук'],l3g:['Откройте экзамен по безопасности. Читайте вопрос, класс голосует руками, потом нажмите ответ.','Коопсуздук сынагын ачыңыз. Суроону окуп, класс кол көтөрүп добуш берет, анан жоопту басыңыз.'],
+l3s:['«На сколько метров нельзя подходить к оборванному проводу? Как выйти из опасной зоны?»','«Үзүлгөн зымга канча метрден жакын барууга болбойт? Коркунучтуу зонадан кантип чыгабыз?»'],l3b:['🛡 Открыть экзамен','🛡 Сынакты ачуу'],
+l4t:['Итог и домашнее задание','Жыйынтык жана үй тапшырмасы'],l4g:['Обсудите с классом и дайте домашнее задание.','Класс менен талкуулап, үй тапшырмасын бериңиз.'],
+l4s:['«Какой прибор у вас дома тратит больше всего? Какое правило безопасности вы запомнили?» Домашнее задание: вместе с родителями пройти ИИ-советник и записать, сколько сом можно сэкономить.','«Үйүңөрдө кайсы прибор эң көп керектейт? Кайсы коопсуздук эрежесин эстеп калдыңар?» Үй тапшырмасы: ата-эне менен ЖИ-кеңешчини өтүп, канча сом үнөмдөөгө болорун жазуу.'],
 g_safe:['Главное правило электрика — безопасность. Проверь себя: 6 вопросов о том, чего нельзя делать рядом с током.','Электриктин башкы эрежеси — коопсуздук. Өзүңдү текшер: ток жанында эмне кылууга болбойт деген 6 суроо.'],
 sz_btn:['🛡 Экзамен по безопасности','🛡 Коопсуздук боюнча сынак'],sz_fin:['Узнать результат','Жыйынтыкты көрүү'],
 sz_res:['Безопасность: {n} из {m}. {r}','Коопсуздук: {m} ичинен {n}. {r}'],sz_r3:['🏅 Знаток безопасности!','🏅 Коопсуздук боюнча билерман!'],sz_r2:['👍 Хорошо, но повтори правила.','👍 Жакшы, бирок эрежелерди кайтала.'],sz_r1:['⚠️ Пройди экзамен ещё раз.','⚠️ Сынакты дагы бир жолу тапшыр.'],
@@ -765,10 +810,11 @@ function show(tab){
  cur=tab;
  if(tab==='profile')drawProfile();if(tab==='map')drawMap();if(tab==='res')drawRes();
  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='scr-'+tab));
- const tb={map:'more',profile:'more',about:'more',res:'more',ai:'home'}[tab]||tab;document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tb));
+ const tb={map:'more',profile:'more',about:'more',res:'more',ai:'home',lesson:'home'}[tab]||tab;document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tb));
  scrollTo(0,0);
  if(tab==='game')Game.enter();else Game.leave();
  if(tab==='ai')Robot.enter();else Robot.leave();
+ if(window.Lesson)Lesson.pill();
 }
 $('tabbar').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='calc')seg(1);show(b.dataset.go)});
@@ -910,10 +956,35 @@ function applyLang(){
  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
  $('lru').classList.toggle('on',L==='ru');$('lky').classList.toggle('on',L==='ky');$('lru').setAttribute('aria-pressed',L==='ru');$('lky').setAttribute('aria-pressed',L==='ky');
  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));setTheme(theme);if(window.__vlbl)window.__vlbl();
- drawStories();drawList();calc();drawActs();drawTech();drawDN();drawRoad();if(cur==='profile')drawProfile();if(cur==='map')drawMap();if(cur==='res')drawRes();if(cur==='ai'&&aiLast)aiRun(true);$('avb').textContent=prof.a;Game.relang();
+ drawStories();drawList();calc();drawActs();drawTech();drawDN();drawRoad();if(cur==='profile')drawProfile();if(cur==='map')drawMap();if(cur==='res')drawRes();if(cur==='ai'&&aiLast)aiRun(true);$('avb').textContent=prof.a;Game.relang();if(window.Lesson)Lesson.draw();
 }
 $('lru').onclick=()=>{L='ru';store('en_lang','ru');applyLang()};
 $('lky').onclick=()=>{L='ky';store('en_lang','ky');applyLang();flag('ky')};
+/* Teacher lesson mode */
+var Lesson=(()=>{const ST=[{k:'l1',m:2,go:'home'},{k:'l2',m:5,go:'calc'},{k:'l3',m:5,go:'game'},{k:'l4',m:3,go:null}];const TOT=15*60;
+let on=false,run=false,el=0,stepI=0,stepT=[0,0,0,0],last=0,timer=0,ans=false;
+const fmt=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function draw(){const rem=TOT-el;$('lclk').textContent=(rem<0?'+':'')+fmt(Math.abs(rem));$('lclk').classList.toggle('over',rem<0);$('lbar').style.width=Math.min(100,el/TOT*100)+'%';
+ $('lgo').textContent=t(run?'ls_pause':(el>0?'ls_cont':'ls_start'));
+ $('lnow').textContent=on?t('ls_nowst',{n:stepI+1,s:t(ST[stepI].k+'t'),t:fmt(stepT[stepI]),m:ST[stepI].m}):t('ls_idle');
+ $('lsteps').innerHTML=ST.map((x,i)=>`<div class="card lstep ${i===stepI&&on?'on':''} ${on&&i<stepI?'done':''}"><div class="hd"><div class="num">${on&&i<stepI?'✓':i+1}</div><h3>${t(x.k+'t')}</h3><span class="mn">${x.m} ${t('ls_min')}</span></div>
+ <p>${t(x.k+'g')}</p><div class="say"><b>${t('ls_say')}</b> ${t(x.k+'s')}</div>
+ ${x.k==='l2'?`<div class="lsn-ans" ${ans?'':'hidden'}>${t('l2a')}</div>`:''}
+ <div class="acts">${x.go?`<button data-open="${i}">${t(x.k+'b')}</button>`:''}${x.k==='l2'?`<button class="gh" data-ans="1">${t(ans?'ls_hide':'ls_show')}</button>`:''}${i===stepI&&on&&i<ST.length-1?`<button class="gh" data-next="1">${t('ls_next')}</button>`:''}</div></div>`).join('');
+ pill()}
+function tick(){const n=performance.now(),d=(n-last)/1000;last=n;el+=d;stepT[stepI]+=d;draw()}
+function start(){if(!on){on=true;stepI=0}run=!run;last=performance.now();clearInterval(timer);if(run)timer=setInterval(tick,1000);draw()}
+function reset(){on=false;run=false;el=0;stepI=0;stepT=[0,0,0,0];ans=false;clearInterval(timer);draw()}
+function pill(){const p=$('lpill');if(!p)return;const show=on&&cur!=='lesson';p.hidden=!show;if(show)p.textContent=t('ls_pill',{n:stepI+1,t:fmt(Math.abs(TOT-el))})}
+$('lgo').onclick=start;$('lrs').onclick=reset;$('lpill').onclick=()=>show('lesson');
+$('lsteps').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),a=e.target.closest('[data-ans]'),nx=e.target.closest('[data-next]');
+ if(a){ans=!ans;draw();return}
+ if(nx){stepI=Math.min(ST.length-1,stepI+1);draw();return}
+ if(o){const i=+o.dataset.open;if(!on){on=true;run=true;last=performance.now();clearInterval(timer);timer=setInterval(tick,1000)}stepI=i;const g=ST[i].go;show(g);
+  if(g==='game')setTimeout(()=>Game.openExam(),300);if(g==='home'){const v=document.getElementById('vcard');if(v)v.scrollIntoView({block:'start'})}draw()}});
+$('ldone').onclick=()=>{store('en_lessons',(+load('en_lessons',0)||0)+1);clearInterval(timer);run=false;toast(t('ls_thx',{n:+load('en_lessons',0)}));draw()};
+return {draw,pill}})();
+
 /* 3D robot "Nur" */
 const Robot=(()=>{let ready=false,active=false,raf=0,walkA=0,T,R,S,C,bot={},clock,yaw=-0.35,pitch=0,vy=0,drag=null,offX=0,act=null,actT=0,talkT=0,blinkT=2,look={x:0,y:0},sayTimer=0,tipI=0;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1409,7 +1480,8 @@ var Game=(function(){
  }
  $('gauto').onclick=()=>{if(state!=='play')return;const m=MS[mi];target=V(m.p[0],0,m.p[1]);W.moved=true};
  function relang(){if(state==='exam'){drawQuiz();if(exDone)$('qm').textContent=$('qm').textContent.slice(0,2)+t(quizM.k+'e')}if(exRes){exRes=exResText();$('exres1').textContent&&($('exres1').textContent=exRes);$('exres2').textContent&&($('exres2').textContent=exRes)}if(!ready)return;hud();drawLabel();drawDlg();if(state!=='exam')drawQuiz();drawSigns();if(state==='end')finish(1)}
- return{enter,leave,relang};
+ function openExam(){if(state==='cover'||state==='end'){$('gsafe').click()}}
+ return{enter,leave,relang,openExam};
 })();
 
 applyLang();checkBadges();
