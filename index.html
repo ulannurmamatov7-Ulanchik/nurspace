@@ -53,6 +53,18 @@ button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 1
 .lsn-ans{margin-top:8px;font-weight:700;color:var(--leaf)}:root[data-theme=light] .lsn-ans{color:#0e7a3f}
 .lsn-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;background:var(--sun);color:#0a1430;border-radius:999px;padding:10px 16px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.3);min-height:44px;white-space:nowrap}
 :root[data-theme=light] .lstep .say b{color:#8a5a00}
+.demo-tag{display:inline-block;background:#ff7a59;color:#2a0a00;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:8px}
+.snow{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.snow .w{font:800 46px/1 Montserrat,Inter,sans-serif;font-variant-numeric:tabular-nums}.snow .u{color:var(--mut);font-weight:700;margin-bottom:6px}
+.slim{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:700;background:rgba(255,122,89,.16);color:#ff9a7a}.slim[hidden]{display:none}
+:root[data-theme=light] .slim{color:#a8361b}
+.schart{width:100%;height:180px;display:block;margin-top:10px;border-radius:12px;background:var(--bg)}
+.sapps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sapps button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:52px;text-align:left;font-weight:700}
+.sapps button small{color:var(--mut);font-weight:600;white-space:nowrap}
+.sapps button[aria-pressed=true]{border-color:var(--sun);background:rgba(255,201,40,.14)}
+.sapps button[disabled]{opacity:1;cursor:default}
+.sstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.sstats div{background:var(--bg);border-radius:12px;padding:10px}.sstats b{display:block;font-size:20px}.sstats small{color:var(--mut);font-size:12px}
+.sflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;font-size:14px}.sflow span{background:var(--bg);border-radius:10px;padding:8px 10px}.sflow i{font-style:normal;color:var(--sun)}
 </style>
 </head>
 <body>
@@ -404,7 +416,7 @@ label{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-botto
 @media(max-width:420px){.pm{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="scr" id="scr-more">
-<div class="menu card"><button data-go="lesson"><span>👩‍🏫</span><b data-t="ls_menu"></b><i>›</i></button><button data-go="ai"><span>💡</span><b data-t="ai_menu"></b><i>›</i></button><button data-go="profile"><span>👤</span><b data-t="m_prof"></b><i>›</i></button><button data-go="map"><span>🗺</span><b data-t="m_map"></b><i>›</i></button><button data-go="res"><span>🌬</span><b data-t="m_res"></b><i>›</i></button><button data-go="about"><span>📄</span><b data-t="m_about"></b><i>›</i></button></div>
+<div class="menu card"><button data-go="sensor"><span>📟</span><b data-t="sn_menu"></b><i>›</i></button><button data-go="lesson"><span>👩‍🏫</span><b data-t="ls_menu"></b><i>›</i></button><button data-go="ai"><span>💡</span><b data-t="ai_menu"></b><i>›</i></button><button data-go="profile"><span>👤</span><b data-t="m_prof"></b><i>›</i></button><button data-go="map"><span>🗺</span><b data-t="m_map"></b><i>›</i></button><button data-go="res"><span>🌬</span><b data-t="m_res"></b><i>›</i></button><button data-go="about"><span>📄</span><b data-t="m_about"></b><i>›</i></button></div>
 <div class="card"><h2 data-t="tr_h"></h2><p class="mut" data-t="tr_p"></p>
 <ol class="steps"><li data-t="tr1"></li><li data-t="tr2"></li><li data-t="tr3"></li></ol>
 <div class="pm"><div class="pl"><h3 data-t="plus"></h3><ul><li data-t="pl1"></li><li data-t="pl2"></li><li data-t="pl3"></li></ul></div><div class="mi"><h3 data-t="minus"></h3><ul><li data-t="mi1"></li><li data-t="mi2"></li><li data-t="mi3"></li></ul></div></div>
@@ -473,6 +485,19 @@ label{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-botto
 <p class="note" data-t="ls_note"></p>
 </section>
 <button class="lsn-pill" id="lpill" hidden></button>
+<section class="scr" id="scr-sensor">
+<button class="back" data-go="more">‹ <span data-t="back"></span></button>
+<div class="card"><span class="demo-tag" data-t="sn_demo"></span><h2 data-t="sn_h"></h2><p class="mut" data-t="sn_p"></p>
+<div class="snow"><span class="w" id="sw">0</span><span class="u" data-t="sn_wnow"></span></div>
+<div class="slim" id="slim" hidden data-t="sn_lim" role="status"></div>
+<canvas class="schart" id="scv" role="img" data-ta="sn_chart" aria-label="График мощности"></canvas>
+<div class="sstats"><div><b id="skwh">0</b><small data-t="sn_hour"></small></div><div><b id="ssom">0</b><small data-t="sn_hsom"></small></div><div><b id="sday">0</b><small data-t="sn_day"></small></div></div>
+</div>
+<div class="card"><h3 data-t="sn_apps"></h3><p class="mut" data-t="sn_apps_p"></p><div class="sapps" id="sapps"></div></div>
+<div class="card"><h3 data-t="sn_how"></h3><div class="sflow"><span data-t="sn_f1"></span><i>→</i><span data-t="sn_f2"></span><i>→</i><span data-t="sn_f3"></span><i>→</i><span data-t="sn_f4"></span></div>
+<p class="note" style="margin-top:12px" data-t="sn_safe"></p></div>
+<p class="note" data-t="sn_note"></p>
+</section>
 <section class="scr" id="scr-ai">
 <button class="back" data-go="home">‹ <span data-t="back"></span></button>
 <div class="rbcard" id="rbcard"><canvas id="rbcv" data-ta="rb_aria" aria-label="3D-робот-советник"></canvas><div class="rbload" id="rbload" data-t="rb_load"></div><div class="rbsay" id="rbsay"></div><div class="rbname" data-t="rb_name"></div>
@@ -569,6 +594,17 @@ label{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-botto
 <script>
 {
 const D={
+sn_menu:['Датчик расхода (демо)','Чыгым датчиги (демо)'],sn_demo:['ДЕМО: данные смоделированы','ДЕМО: маалыматтар моделденген'],
+sn_h:['Датчик Энергия+: расход дома в реальном времени','Энергия+ датчиги: үйдүн чыгымы реалдуу убакытта'],
+sn_p:['Так будет выглядеть приложение с датчиком в электрощитке. Сейчас прибора нет: это модель. Включай приборы ниже и смотри, как растет мощность.','Электр щитогундагы датчик менен колдонмо ушундай болот. Азыр прибор жок: бул модель. Төмөнкү приборлорду күйгүзүп, кубаттуулук кантип өсөрүн көр.'],
+sn_wnow:['Вт сейчас','Вт азыр'],sn_lim:['⚠️ Больше 3 кВт! Выключи чайник или обогреватель, иначе может сработать лимит.','⚠️ 3 кВттан ашты! Чайникти же жылыткычты өчүр, болбосо лимит иштеп кетиши мүмкүн.'],
+sn_chart:['График мощности за последние 2 минуты','Акыркы 2 мүнөттөгү кубаттуулук графиги'],sn_l3:['лимит 3 кВт','3 кВт лимит'],sn_2m:['последние 2 минуты','акыркы 2 мүнөт'],
+sn_hour:['кВт·ч за час при таком расходе','ушундай чыгымда саатына кВт·саат'],sn_hsom:['сом за час','саатына сом'],sn_day:['кВт·ч накоплено (ускоренно)','топтолгон кВт·саат (тездетилген)'],
+sn_apps:['Включи приборы','Приборлорду күйгүз'],sn_apps_p:['Датчик сам видит, когда растет нагрузка. Попробуй включить чайник и обогреватель вместе.','Датчик жүктөм өскөнүн өзү көрөт. Чайник менен жылыткычты чогуу күйгүзүп көр.'],
+sn_how:['Как подключается датчик','Датчик кантип туташат'],sn_f1:['Провод в щитке','Щиттеги зым'],sn_f2:['Датчик-клещи','Кычкач датчик'],sn_f3:['Плата Wi-Fi','Wi-Fi плата'],sn_f4:['Энергия+ на телефоне','Телефондогу Энергия+'],
+sn_safe:['⚠️ В щитке 220 В — это опасно для жизни. Датчик устанавливает только электрик. Самим открывать щиток нельзя.','⚠️ Щитте 220 В — бул өмүр үчүн коркунучтуу. Датчикти электрик гана орнотот. Щитти өз алдынча ачууга болбойт.'],
+sn_note:['Прототип датчика — в плане на 2027 год. Тариф берется из калькулятора.','Датчиктин прототиби — 2027-жылдын планында. Тариф калькулятордон алынат.'],
+sa_fr:['Холодильник','Муздаткыч'],sa_lamp:['Лампы','Лампалар'],sa_tv:['Телевизор','Телевизор'],sa_kettle:['Чайник','Чайник'],sa_heat:['Обогреватель','Жылыткыч'],sa_boil:['Бойлер','Бойлер'],sa_wash:['Стиралка','Кир жуугуч'],sa_iron:['Утюг','Үтүк'],sa_auto:['сам','өзү'],
 ls_ban:['Урок для учителя · 15 минут','Мугалим үчүн сабак · 15 мүнөт'],ls_ban2:['Готовый сценарий: видео, расчёт, безопасность','Даяр сценарий: видео, эсеп, коопсуздук'],ls_menu:['Урок для учителя','Мугалим үчүн сабак'],
 ls_h:['Урок «Энергия+» · 15 минут','«Энергия+» сабагы · 15 мүнөт'],ls_p:['Выведите сайт на проектор и ведите урок по шагам. Таймер подскажет, сколько времени осталось.','Сайтты проекторго чыгарып, сабакты кадам менен жүргүзүңүз. Таймер канча убакыт калганын көрсөтөт.'],
 ls_start:['▶ Начать урок','▶ Сабакты баштоо'],ls_pause:['⏸ Пауза','⏸ Тыныгуу'],ls_cont:['▶ Продолжить','▶ Улантуу'],ls_reset:['↺ Сначала','↺ Башынан'],ls_min:['мин','мүн'],ls_say:['Скажите классу:','Класска айтыңыз:'],
@@ -810,11 +846,12 @@ function show(tab){
  cur=tab;
  if(tab==='profile')drawProfile();if(tab==='map')drawMap();if(tab==='res')drawRes();
  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='scr-'+tab));
- const tb={map:'more',profile:'more',about:'more',res:'more',ai:'home',lesson:'home'}[tab]||tab;document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tb));
+ const tb={map:'more',profile:'more',about:'more',res:'more',ai:'home',lesson:'home',sensor:'more'}[tab]||tab;document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tb));
  scrollTo(0,0);
  if(tab==='game')Game.enter();else Game.leave();
  if(tab==='ai')Robot.enter();else Robot.leave();
  if(window.Lesson)Lesson.pill();
+ if(window.Sensor){tab==='sensor'?Sensor.enter():Sensor.leave()}
 }
 $('tabbar').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='calc')seg(1);show(b.dataset.go)});
@@ -956,10 +993,31 @@ function applyLang(){
  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
  $('lru').classList.toggle('on',L==='ru');$('lky').classList.toggle('on',L==='ky');$('lru').setAttribute('aria-pressed',L==='ru');$('lky').setAttribute('aria-pressed',L==='ky');
  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));setTheme(theme);if(window.__vlbl)window.__vlbl();
- drawStories();drawList();calc();drawActs();drawTech();drawDN();drawRoad();if(cur==='profile')drawProfile();if(cur==='map')drawMap();if(cur==='res')drawRes();if(cur==='ai'&&aiLast)aiRun(true);$('avb').textContent=prof.a;Game.relang();if(window.Lesson)Lesson.draw();
+ drawStories();drawList();calc();drawActs();drawTech();drawDN();drawRoad();if(cur==='profile')drawProfile();if(cur==='map')drawMap();if(cur==='res')drawRes();if(cur==='ai'&&aiLast)aiRun(true);$('avb').textContent=prof.a;Game.relang();if(window.Lesson)Lesson.draw();if(window.Sensor)Sensor.relang();
 }
 $('lru').onclick=()=>{L='ru';store('en_lang','ru');applyLang()};
 $('lky').onclick=()=>{L='ky';store('en_lang','ky');applyLang();flag('ky')};
+/* Demo energy sensor (simulated data) */
+var Sensor=(()=>{const AP=[['sa_fr',150,true],['sa_lamp',60],['sa_tv',100],['sa_kettle',2000],['sa_heat',2000],['sa_boil',1500],['sa_wash',500],['sa_iron',1200]];
+const on=AP.map(a=>!!a[2]);const H=[];let timer=0,raf=0,dayKwh=0,last=0,active=false,cycle=0;
+function power(){let p=40;AP.forEach((a,i)=>{if(!on[i])return;let w=a[1];if(i===0)w=(Math.floor(cycle/20)%2)?150:25;p+=w});return p+Math.round(Math.random()*20)}
+function drawApps(){$('sapps').innerHTML=AP.map((a,i)=>`<button data-i="${i}" aria-pressed="${on[i]}" ${a[2]?'disabled':''}><span>${t(a[0])}</span><small>${a[1]} W${a[2]?' · '+t('sa_auto'):''}</small></button>`).join('')}
+function chart(){const c=$('scv'),r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);
+ const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--mut').trim(),sun=cs.getPropertyValue('--sun').trim(),bad=cs.getPropertyValue('--bad').trim();
+ const W=r.width,Hh=r.height,max=Math.max(4000,...H)*1.08,y=v=>Hh-8-(v/max)*(Hh-24);
+ g.strokeStyle=bad;g.setLineDash([6,5]);g.lineWidth=1.5;g.beginPath();g.moveTo(0,y(3000));g.lineTo(W,y(3000));g.stroke();g.setLineDash([]);
+ g.fillStyle=bad;g.font='700 11px Inter,sans-serif';g.fillText(t('sn_l3'),6,y(3000)-5);
+ if(H.length>1){g.beginPath();H.forEach((v,i)=>{const x=W-(H.length-1-i)*(W/119);i?g.lineTo(x,y(v)):g.moveTo(x,y(v))});g.strokeStyle=sun;g.lineWidth=2.5;g.stroke();
+  g.lineTo(W,Hh);g.lineTo(W-(H.length-1)*(W/119),Hh);g.closePath();g.fillStyle=sun+'33';g.fill()}
+ g.fillStyle=ink;g.fillText(t('sn_2m'),6,Hh-10)}
+function tick(){cycle++;const p=power();H.push(p);if(H.length>120)H.shift();const now=performance.now();if(last)dayKwh+=p*((now-last)/1000)/3600/1000*60;last=now;
+ const tar=clampN($('tar').value,0,100)||1.5;$('sw').textContent=p.toLocaleString('ru-RU');$('skwh').textContent=(p/1000).toFixed(2);$('ssom').textContent=(p/1000*tar).toFixed(2);$('sday').textContent=dayKwh.toFixed(2);
+ $('slim').hidden=p<=3000;chart()}
+function enter(){if(active)return;active=true;drawApps();last=0;tick();clearInterval(timer);timer=setInterval(tick,1000);addEventListener('resize',chart)}
+function leave(){if(!active)return;active=false;clearInterval(timer);removeEventListener('resize',chart)}
+$('sapps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',on[i]);tick()});
+return {enter,leave,relang(){if(active){drawApps();chart()}}}})();
+
 /* Teacher lesson mode */
 var Lesson=(()=>{const ST=[{k:'l1',m:2,go:'home'},{k:'l2',m:5,go:'calc'},{k:'l3',m:5,go:'game'},{k:'l4',m:3,go:null}];const TOT=15*60;
 let on=false,run=false,el=0,stepI=0,stepT=[0,0,0,0],last=0,timer=0,ans=false;
